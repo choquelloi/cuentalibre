@@ -22,7 +22,7 @@ packages/ui         Design tokens, base styles, components
 - Style only with semantic tokens (`bg-primary`, `text-muted-foreground`…); never the raw palette in `primitives.css`.
 - Screens live in `apps/web/src/features/<area>` and read/write through the stores in `apps/web/src/data` (optimistic commands, rolled back if the API rejects them).
 - API routes live in `apps/api/src/routes` (`@hono/zod-openapi`); every write goes through `applyCommands`, every query filters by `organizationId`.
-- Public API change (route, field, rule, error code): update `apps/api/README.md`, `apps/site/src/content/docs/api/` and `.agents/skills/cuentalibre/references/` in the same change.
+- Public API change (route, field, rule, error code): update `apps/site/src/content/docs/api/` and `.agents/skills/cuentalibre/references/` in the same change (and `apps/api/README.md` if its map changes).
 - Schema change: edit `apps/api/src/db/schema/`, run `pnpm --filter @cuentalibre/api db:generate --name <what_changed>`, review the SQL.
 - UI: no captions under fields or page titles (use `HelpTip`); check touched screens on desktop and phone, light and dark.
 - Phone (390 px): no horizontal scroll, no cut or wrapped labels. Headers use `PageHeader` (the assistant stays beside the title; only the page's controls wrap); create actions become a `+` icon; one «Guardar cambios» per page (header on desktop, full width at the end on phones); search placeholders say «Buscar»; long explanations start folded; tables fit without breaking labels.
