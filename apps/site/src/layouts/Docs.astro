@@ -1,8 +1,10 @@
 ---
 import type { MarkdownHeading } from "astro";
+import ClaudeIcon from "../components/ClaudeIcon.astro";
 import DiscordIcon from "../components/DiscordIcon.astro";
 import GitHubIcon from "../components/GitHubIcon.astro";
 import Icon from "../components/Icon.astro";
+import OpenAIIcon from "../components/OpenAIIcon.astro";
 import { docHref, docMarkdownHref, docPages, type DocEntry } from "../docs";
 import { discordUrl, docSections, externalLinkAttrs, sourceUrl } from "../site";
 import { breadcrumbNode } from "../structured-data";
@@ -24,6 +26,14 @@ const groups = docSections
   .filter((group) => group.pages.length > 0);
 const outline = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const isIndex = entry.id === "index";
+// «Abrir en ChatGPT / Claude» start a chat that reads this page's Markdown
+const askPrompt = encodeURIComponent(
+  `Lee ${new URL(docMarkdownHref(entry), Astro.site)} y ayúdame con lo que te pregunte sobre esa página de la documentación de cuentalibre.`,
+);
+const chats = [
+  { label: "Abrir en ChatGPT", href: `https://chatgpt.com/?hints=search&q=${askPrompt}`, icon: OpenAIIcon },
+  { label: "Abrir en Claude", href: `https://claude.ai/new?q=${askPrompt}`, icon: ClaudeIcon },
+];
 const breadcrumb = isIndex
   ? undefined
   : breadcrumbNode(Astro.site!, [
@@ -109,24 +119,45 @@ const editUrl = `${sourceUrl}/edit/main/apps/site/${entry.filePath}`;
       </h1>
       <p class="mt-3 mb-0 max-w-[680px] text-lg text-muted-foreground">{entry.data.description}</p>
       <!-- The page as Markdown, to paste into an AI chat or hand to an agent -->
-      <div class="mt-4 flex items-center gap-1 text-sm">
-        <button
-          type="button"
-          data-copy-page={docMarkdownHref(entry)}
-          class="-ml-2 inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-transparent px-2 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-        >
-          <span data-copy-icon class="contents"><Icon name="copy" class="size-4" /></span>
-          <span data-copied-icon class="contents"><Icon name="check" class="size-4 text-primary" /></span>
-          <span data-copy-label>Copia para IA</span>
-        </button>
-        <span aria-hidden="true" class="h-4 w-px bg-border"></span>
-        <a
-          href={docMarkdownHref(entry)}
-          {...externalLinkAttrs}
-          class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground no-underline hover:bg-muted hover:text-foreground"
-        >
-          <Icon name="file-text" class="size-4" />Ver como Markdown
-        </a>
+      <div class="mt-4 flex flex-wrap items-center gap-x-1 gap-y-1 text-sm">
+        <div class="flex items-center gap-1">
+          <button
+            type="button"
+            data-copy-page={docMarkdownHref(entry)}
+            class="-ml-2 inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-transparent px-2 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            <span data-copy-icon class="contents"><Icon name="copy" class="size-4" /></span>
+            <span data-copied-icon class="contents"><Icon name="check" class="size-4 text-primary" /></span>
+            <span data-copy-label>Copia para IA</span>
+          </button>
+          <span aria-hidden="true" class="h-4 w-px bg-border"></span>
+          <a
+            href={docMarkdownHref(entry)}
+            {...externalLinkAttrs}
+            class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground no-underline hover:bg-muted hover:text-foreground"
+          >
+            <Icon name="file-text" class="size-4" />Ver como Markdown
+          </a>
+        </div>
+        <!-- On phones the chat links go on a line of their own, without a separator at either end -->
+        <span aria-hidden="true" class="hidden h-4 w-px bg-border sm:block"></span>
+        <div class="-ml-2 flex items-center gap-1 sm:ml-0">
+          {
+            chats.map((chat, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true" class="h-4 w-px bg-border" />}
+                <a
+                  href={chat.href}
+                  {...externalLinkAttrs}
+                  class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground no-underline hover:bg-muted hover:text-foreground"
+                >
+                  <chat.icon class="size-4" />
+                  {chat.label}
+                </a>
+              </>
+            ))
+          }
+        </div>
       </div>
 
       <article class="doc mt-6 max-w-[720px] border-t border-divider pt-2 text-md">
