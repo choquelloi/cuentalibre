@@ -3,7 +3,7 @@ import type { MarkdownHeading } from "astro";
 import DiscordIcon from "../components/DiscordIcon.astro";
 import GitHubIcon from "../components/GitHubIcon.astro";
 import Icon from "../components/Icon.astro";
-import { docHref, docPages, type DocEntry } from "../docs";
+import { docHref, docMarkdownHref, docPages, type DocEntry } from "../docs";
 import { discordUrl, docSections, externalLinkAttrs, sourceUrl } from "../site";
 import { breadcrumbNode } from "../structured-data";
 import Base from "./Base.astro";
@@ -99,11 +99,32 @@ const editUrl = `${sourceUrl}/edit/main/apps/site/${entry.filePath}`;
     </nav>
 
     <main class="min-w-0">
-      <nav aria-label="Ruta" class="text-sm text-muted-foreground">
-        <a href="/docs" class="text-muted-foreground no-underline hover:text-foreground">Docs</a>
-        <span aria-hidden="true"> › </span>
-        {section.label}
-      </nav>
+      <div class="flex items-center justify-between gap-4">
+        <nav aria-label="Ruta" class="text-sm text-muted-foreground">
+          <a href="/docs" class="text-muted-foreground no-underline hover:text-foreground">Docs</a>
+          <span aria-hidden="true"> › </span>
+          {section.label}
+        </nav>
+        <!-- The page as Markdown, to paste into an AI chat or hand to an agent -->
+        <div class="flex shrink-0 items-center rounded-lg border border-border text-sm">
+          <button
+            type="button"
+            data-copy-page={docMarkdownHref(entry)}
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded-l-lg bg-transparent px-2.5 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            <span data-copy-icon class="contents"><Icon name="copy" class="size-4" /></span>
+            <span data-copied-icon class="hidden text-primary"><Icon name="check" class="size-4" /></span>
+            <span data-copy-label>Copiar página</span>
+          </button>
+          <a
+            href={docMarkdownHref(entry)}
+            title="Ver como Markdown"
+            class="inline-flex items-center gap-1.5 rounded-r-lg border-l border-border px-2.5 py-1.5 text-muted-foreground no-underline hover:bg-muted hover:text-foreground"
+          >
+            <Icon name="file-text" class="size-4" label="Ver como Markdown" />
+          </a>
+        </div>
+      </div>
       <h1 class="mt-3 mb-0 font-display text-[2rem] leading-tight font-semibold tracking-[-0.01em] sm:text-[2.5rem]">
         {entry.data.title}
       </h1>
@@ -211,5 +232,24 @@ const editUrl = `${sourceUrl}/edit/main/apps/site/${entry.filePath}`;
       window.addEventListener("scroll", update, { passive: true });
       update();
     }
+
+    // «Copiar página»: copies the page's Markdown. The text goes in as a promise so Safari still
+    // counts the click as the gesture that allows writing to the clipboard.
+    const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-page]");
+    copyButton?.addEventListener("click", async () => {
+      const text = fetch(copyButton.dataset.copyPage!)
+        .then((response) => response.text())
+        .then((markdown) => new Blob([markdown], { type: "text/plain" }));
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
+      const label = copyButton.querySelector("[data-copy-label]")!;
+      const show = (copied: boolean) => {
+        label.textContent = copied ? "Copiada" : "Copiar página";
+        copyButton.querySelector("[data-copy-icon]")!.classList.toggle("hidden", copied);
+        copyButton.querySelector("[data-copied-icon]")!.classList.toggle("hidden", !copied);
+        copyButton.querySelector("[data-copied-icon]")!.classList.toggle("contents", copied);
+      };
+      show(true);
+      setTimeout(() => show(false), 2000);
+    });
   </script>
 </Base>
