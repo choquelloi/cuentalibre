@@ -18,12 +18,6 @@ cuentalibre-backup.*   The systemd timer and service that run backup.sh
 
 ## Cloudflare
 
-### Hostnames
-
-Spanish ISPs block some Cloudflare IPs during LaLiga matches, among them the ones every name on the `cuentalibre.es` zone gets (#91). So production's names (`cuentalibre.es`, `www.cuentalibre.es`, `app.cuentalibre.es` and `api.cuentalibre.es`) are Cloudflare for SaaS custom hostnames on `jesuspb.dev`, whose IPs have never been blocked. In `cuentalibre.es` each one is a DNS-only CNAME to the fallback origin `cuentalibre-edge.jesuspb.dev`; the apex one is flattened, so it answers with `jesuspb.dev`'s addresses and leaves the mail records beside it alone. Their certificates are validated by TXT records in `cuentalibre.es`.
-
-What runs for them comes from `jesuspb.dev`: Worker routes there send `cuentalibre.es/*` to the site and `app.cuentalibre.es/*` to the app (`routes` in each `wrangler.jsonc`), and everything else reaches the fallback origin, the API's tunnel. Its redirect rules send `www` to the root and plain HTTP to HTTPS, and its WAF filters the API. Never move `jesuspb.dev` to another account: a new zone gets the blocked IPs.
-
 ### Tunnel
 
 Each environment has a remotely managed Cloudflare Tunnel, `cuentalibre-production` and `cuentalibre-staging`. The `cloudflared` container connects out to Cloudflare with the environment's `TUNNEL_TOKEN`, so the server opens no port for HTTP: the Hetzner Cloud Firewall and ufw only let SSH in. The tunnel's one ingress rule sends every hostname to `http://api:3000`. It matches no hostname on purpose: production's requests arrive with the custom hostname (`api.cuentalibre.es`), not the fallback origin's name.
