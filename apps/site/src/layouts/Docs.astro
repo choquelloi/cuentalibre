@@ -28,11 +28,11 @@ const outline = headings.filter((heading) => heading.depth === 2 || heading.dept
 const isIndex = entry.id === "index";
 // «Abrir en ChatGPT / Claude» start a chat that reads this page's Markdown
 const askPrompt = encodeURIComponent(
-  `Lee ${new URL(docMarkdownHref(entry), Astro.site)} y ayúdame con lo que te pregunte sobre esa página de la documentación de cuentalibre.`,
+  `Lee esta página de la documentación de cuentalibre para que pueda hacerte preguntas sobre ella: ${new URL(docMarkdownHref(entry), Astro.site)}`,
 );
 const chats = [
-  { label: "Abrir en ChatGPT", href: `https://chatgpt.com/?hints=search&q=${askPrompt}`, icon: OpenAIIcon },
-  { label: "Abrir en Claude", href: `https://claude.ai/new?q=${askPrompt}`, icon: ClaudeIcon },
+  { label: "Abrir en ChatGPT", href: `https://chatgpt.com/?hints=search&q=${askPrompt}`, icon: OpenAIIcon, iconClass: "size-4 text-foreground" },
+  { label: "Abrir en Claude", href: `https://claude.ai/new?q=${askPrompt}`, icon: ClaudeIcon, iconClass: "size-4" },
 ];
 const breadcrumb = isIndex
   ? undefined
@@ -151,7 +151,7 @@ const editUrl = `${sourceUrl}/edit/main/apps/site/${entry.filePath}`;
                   {...externalLinkAttrs}
                   class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground no-underline hover:bg-muted hover:text-foreground"
                 >
-                  <chat.icon class="size-4" />
+                  <chat.icon class={chat.iconClass} />
                   {chat.label}
                 </a>
               </>
