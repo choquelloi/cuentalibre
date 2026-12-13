@@ -94,7 +94,7 @@ Sin HTTPS, por la IP en tu red, cuentalibre funciona igual, pero los datos viaja
 
 ## Opciones
 
-Todo se configura con variables en el `.env`. Están explicadas en [`apps/api/.env.example`](https://github.com/cuentalibre-app/cuentalibre/blob/main/apps/api/.env.example) y en el [README de la API](https://github.com/cuentalibre-app/cuentalibre/blob/main/apps/api/README.md):
+Todo se configura con variables en el `.env`. Están explicadas en [`apps/api/.env.example`](https://github.com/cuentalibre-app/cuentalibre/blob/main/apps/api/.env.example):
 
 - **Correo** (`SMTP_URL`, `EMAIL_FROM`): para enviar las facturas desde cuentalibre, verificar el correo al registrarse y recuperar la contraseña. Sin él, las facturas se envían con tu programa de correo y no hay recuperación de contraseña.
 - **Entrar con Google** (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`), con `<PUBLIC_URL>/v1/auth/callback/google` como URI de redirección.

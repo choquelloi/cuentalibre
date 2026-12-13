@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { docHref, docPages } from "../../docs";
+import { docHref, docMarkdownBody, docPages } from "../../docs";
 
 /**
  * The whole API reference as one Markdown file, for agents and tools that read
@@ -10,8 +10,8 @@ export const GET: APIRoute = async ({ site }) => {
   const origin = site?.origin ?? "";
   const body = pages
     .map((entry) => {
-      const text = (entry.body ?? "").replace(/^(#+) /gm, "#$1 ").replace(/\]\(\//g, `](${origin}/`);
-      return `## ${entry.data.title}\n\n${entry.data.description}\n\nPágina: ${origin}${docHref(entry)}\n\n${text.trim()}`;
+      const text = docMarkdownBody(entry, origin).replace(/^(#+) /gm, "#$1 ");
+      return `## ${entry.data.title}\n\n${entry.data.description}\n\nPágina: ${origin}${docHref(entry)}\n\n${text}`;
     })
     .join("\n\n");
   const intro = "# API de cuentalibre\n\nReferencia completa de la API de cuentalibre, en un solo archivo.";

@@ -34,7 +34,7 @@ iPhones and Macs resolve `.local` names out of the box; some Android phones don'
 3. Run the checks below.
 4. Open a pull request against `main` that explains what changes and why, and links the issue it closes (`Fixes #123`).
 
-Keep pull requests focused, one fix or feature each: small ones are easier to review.
+Keep pull requests focused, one fix or feature each: small ones are easier to review. The title becomes the pull request's line in the changelog, so say what changes for the people who use or run cuentalibre.
 
 ### Checks
 

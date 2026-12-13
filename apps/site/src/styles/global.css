@@ -86,6 +86,42 @@
   }
 }
 
+/* «Copia para IA»: the copy icon gives way to a check that pops in, and the label slides in */
+[data-copy-page] [data-copied-icon],
+[data-copy-page][data-copied] [data-copy-icon] {
+  display: none;
+}
+[data-copy-page][data-copied] [data-copied-icon] {
+  display: contents;
+}
+[data-copy-page][data-copied] {
+  color: var(--color-foreground);
+  & [data-copied-icon] svg {
+    animation: copied-pop 450ms var(--ease-out);
+  }
+  & [data-copy-label] {
+    animation: copied-label 300ms var(--ease-out);
+  }
+}
+
+@keyframes copied-pop {
+  0% {
+    transform: scale(0.3) rotate(-30deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.25) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes copied-label {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
 @keyframes switch-in {
   from {
     opacity: 0;

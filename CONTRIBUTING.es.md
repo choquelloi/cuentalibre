@@ -25,7 +25,7 @@ Sigue [Ponerlo en marcha en local](README.es.md#ponerlo-en-marcha-en-local) en e
 3. Pasa las comprobaciones de abajo.
 4. Abre un pull request contra `main` que explique qué cambia y por qué, y enlace el issue que cierra (`Fixes #123`).
 
-Que cada pull request haga una sola cosa, un arreglo o una funcionalidad: los pequeños son más fáciles de revisar.
+Que cada pull request haga una sola cosa, un arreglo o una funcionalidad: los pequeños son más fáciles de revisar. Su título será su línea en el registro de cambios: di qué cambia para quien usa o instala cuentalibre.
 
 ### Comprobaciones
 

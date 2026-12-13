@@ -26,6 +26,8 @@ El agente necesita saber qué rutas hay y qué forma tienen los datos. Tienes do
 - **[`https://cuentalibre.es/docs/api.md`](/docs/api.md)**: toda la referencia de la API en un solo archivo Markdown, pensado para que un agente lo lea de una vez.
 - **`https://api.cuentalibre.es/v1/openapi.json`**: la descripción OpenAPI 3.1. Muchas herramientas la importan y convierten cada ruta en una acción del agente.
 
+Cualquier otra página de esta documentación también está en Markdown: añade `.md` a su dirección o pulsa **Copia para IA**, bajo su título, para pegarla en un chat.
+
 Si usas cuentalibre en tu propio servidor, cambia `api.cuentalibre.es` por la dirección de tu API.
 
 ## 3. Ponle reglas

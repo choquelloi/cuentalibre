@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { docHref, docPages } from "../docs";
+import { docMarkdownHref, docPages } from "../docs";
 import { appLinks, cloudBilling, docSections, sourceUrl } from "../site";
 
 /**
@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
     .map((section) => {
       const links = pages
         .filter((page) => page.data.section === section.id)
-        .map((page) => `- [${page.data.title}](${url(docHref(page))}): ${page.data.description}`);
+        .map((page) => `- [${page.data.title}](${url(docMarkdownHref(page))}): ${page.data.description}`);
       return links.length > 0 ? `## ${section.label}\n\n${links.join("\n")}` : "";
     })
     .filter(Boolean);
@@ -35,6 +35,8 @@ export const GET: APIRoute = async ({ site }) => {
 
 - [Inicio](${url("/")}): qué es cuentalibre, sus funciones, precio y preguntas frecuentes.
 - [API en un solo archivo](${url("/docs/api.md")}): la referencia completa de la API, en Markdown.
+
+Cada página de la documentación está también en Markdown, con \`.md\` al final de su dirección; los enlaces de abajo apuntan a esa versión.
 
 ${sections.join("\n\n")}
 `;

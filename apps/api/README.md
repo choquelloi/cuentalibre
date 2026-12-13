@@ -1,6 +1,6 @@
 # @cuentalibre/api
 
-The backend: [Hono](https://hono.dev) on Node, Postgres through [Drizzle](https://orm.drizzle.team), and [Better Auth](https://better-auth.com) for sign-in and organizations. See [docs/architecture.md](../../docs/architecture.md) for the reasoning.
+The backend: [Hono](https://hono.dev) on Node, Postgres through [Drizzle](https://orm.drizzle.team), and [Better Auth](https://better-auth.com) for sign-in and organizations. The details of each rule live in comments next to the code; this page is the map.
 
 ## Running it
 
@@ -10,22 +10,24 @@ pnpm db:migrate
 pnpm dev                 # http://localhost:3000/v1
 ```
 
-Every setting has a development default; copy `.env.example` to `.env` to change them. In production `BETTER_AUTH_SECRET` is required.
+Every setting has a development default. To change one, copy `.env.example` to `.env`; it explains each variable. In production `BETTER_AUTH_SECRET` is required.
 
-Google sign-in is on when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set: create an OAuth client of type "Web application" in Google Cloud, with `<BETTER_AUTH_URL>/v1/auth/callback/google` as its redirect URI (`http://localhost:3000/v1/auth/callback/google` in development). Only the sign-up screen creates users from a Google account, since that's where the terms are accepted; signing in with Google on an email that already has an account only links them once that email is verified. Until then, or on instances that can't send email, people link Google from Configuración › Credenciales de acceso, signed in with their password (`link-social`), with a Google account on the same email. Users without a password delete their account with a session started in the last ten minutes instead.
+To point the web app at the API, set `VITE_API_URL=http://localhost:3000` in `apps/web/.env.local`. Without it, the web app only runs the demo.
 
-With email set up (`SMTP_URL`), and from `ACCOUNT_EMAIL_FROM` (or `EMAIL_FROM`), sign-up sends a 6-digit code to verify the email (valid for an hour, three tries; `/bienvenida`, the app's reminder and Credenciales de acceso ask for it and send another), and a mistyped email can be switched for another verified the same way (`/v1/auth/email-otp/request-email-change`), and `/v1/auth/request-password-reset` sends one to choose a new password, which signs out every session and counts as verifying the email. These go straight to the mailer, not through the queue, without waiting for the server, so response times don't reveal which emails have an account. Users created through Google come verified.
+Optional services, all off until their variables are set:
 
-To point the web app at the API, set `VITE_API_URL=http://localhost:3000` in `apps/web/.env.local`. It then sends users without a session to sign in, and those without an organization to create one; `/demo` keeps running on the sample data. A new session starts in the user's oldest organization.
+- **Google sign-in** (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`): an OAuth client of type "Web application" with `<BETTER_AUTH_URL>/v1/auth/callback/google` as its redirect URI.
+- **Email** (`SMTP_URL`, `EMAIL_FROM`, `ACCOUNT_EMAIL_FROM`): sending invoices, verifying emails with a 6-digit code and resetting passwords.
+- **S3 storage** (`STORAGE_DRIVER=s3`, `S3_*`): files in any S3-compatible bucket instead of `STORAGE_DIR` on disk.
+- **AI** (`AI_MODEL`, `AI_API_KEY`, `AI_BASE_URL`): reading received invoices and receipts, and the help chat.
+- **Billing** (`STRIPE_*`) and **newsletter** (`BREVO_*`): only cuentalibre Cloud uses them. Self-hosted instances never bill.
 
 ## Building
 
-`pnpm build` bundles the server and the migration script into `dist/` with esbuild, dependencies included; `pnpm start` runs it. `Dockerfile`, built from the repository root, makes two images that apply pending migrations and then serve on port 3000:
+`pnpm build` bundles the server and the migration script into `dist/`; `pnpm start` runs it. The `Dockerfile`, built from the repository root, makes two images. Both apply pending migrations and serve on port 3000:
 
-- the default target, for self-hosting: the API plus the web app, built with `VITE_API_URL=/` and served from `WEB_DIR` on every path outside `/v1` (`src/web.ts`). Pages fall back to `index.html`, sent with `no-cache`; the hashed files in `/assets/` are cached for good. One origin needs one URL, `PUBLIC_URL`, which stands for both `BETTER_AUTH_URL` and `WEB_ORIGIN`. `deploy/selfhost/` runs it with Postgres and no web server in front; HTTPS is left to whatever the owner already uses (guide: `apps/site/src/content/docs/instalar.md`).
-- `--target api`: the API alone, as cuentalibre online runs it, with the web app on Cloudflare.
-
-How cuentalibre Cloud runs the `api` image (its server, Cloudflare, staging, promotions and backups) is in [deploy/cloud/README.md](../../deploy/cloud/README.md).
+- the default target, for self-hosting: the API plus the web app on one origin, set with `PUBLIC_URL`. `deploy/selfhost/` runs it with Postgres.
+- `--target api`: the API alone, as cuentalibre Cloud runs it.
 
 ## Layout
 
@@ -36,127 +38,54 @@ src/auth.ts            Better Auth config (email and password, Google, organizat
 src/middleware.ts      Session loading, requireUser, requireOrganization
 src/routes/            Route modules, defined with @hono/zod-openapi
 src/sync/              Commands, the workspace and the change feed
-src/storage/           Where uploaded files live: local disk or an S3-compatible bucket
+src/storage/           Uploaded files: local disk or an S3-compatible bucket
 src/outbox/            Background jobs and the worker that runs them
-src/email/             Outgoing email: the SMTP adapter, the queue and the account emails
-src/billing/           Stripe: the client, the webhook, planOf and the read-only retention job
+src/email/             Outgoing email: SMTP, the queue and the account emails
+src/ai/                Reading documents with AI, and the help chat
+src/billing/           Stripe, plans and the retention of unpaid organizations
 src/db/schema/         Drizzle tables
 drizzle/               SQL migrations generated by drizzle-kit
 ```
 
 ## Endpoints
 
+The full list, with every field and error, is in the OpenAPI document (`GET /v1/openapi.json`) and in the [API reference](https://cuentalibre.es/docs/api). The main groups:
+
 - `GET /v1/health`: API and database status.
-- `GET /v1/sign-in-methods`: whether Google sign-in is on, whether the instance sends email (verification, password reset), whether it bills, and whether it sends news by email (`newsletter`).
-- `/v1/auth/*`: Better Auth (sign-up, sign-in with email or Google, email verification, password reset, sessions, `organization/create`, `organization/set-active`…).
-- `GET /v1/me`: the signed-in user, their memberships and their own settings.
-- `PUT /v1/me/settings/{section}`: save a section of the user's own settings (`userProfile`, `userTour`, `listPreferences`, `notificationPrefs`). `userProfile.avatarUrl` (a small JPEG/PNG/WebP data URL) is stored on the account as Better Auth's `image`; `null` removes it, leaving it out keeps it. Reading returns `image` as it is (Google's address after a Google sign-up).
-- `GET /v1/organization`: the active organization and the user's role in it.
-- `GET /v1/organization/members`: the people in the active organization, with their role, oldest first.
-- `GET /v1/workspace`: everything the app keeps for the active organization, with a cursor.
-- `GET /v1/sync?since=<cursor>`: records that changed after the cursor, paged with `hasMore`.
-- `POST /v1/commands`: create, update and delete commands, plus `issue`, `closeQuarter`, `reopenQuarter` and `saveSettings`, applied in one transaction.
-- `/v1/contacts`, `/v1/sales-documents`, `/v1/purchase-invoices`, `/v1/expenses`: CRUD for the public API (lists filter by `from` and `to`).
-- `POST /v1/vies-checks`: ask VIES whether a VAT number of another EU member state is registered for intra-EU operations, without saving anything.
-- `POST /v1/invoices`: issue an invoice; `POST /v1/sales-documents/{id}/issue` issues a draft as it is.
-- `/v1/api-keys`: list, create and revoke your API keys for the active organization (signed-in only).
-- `POST /v1/files`: upload a file (`multipart/form-data`, fields `file` and an optional `id`). `GET /v1/files/:id` downloads it.
-- `POST /v1/emails`: queue an email, such as an invoice with its PDF; `GET /v1/emails?documentId=` lists them with their status; `GET /v1/emails/sender` says who they come from.
-- `POST /v1/purchases/extract`: read an uploaded invoice or receipt with AI and return a draft, without saving it. Only with `AI_MODEL`.
-- `GET /v1/purchases/extract/usage`: documents read with AI this month, against `AI_SCAN_MONTHLY_DOCUMENTS`.
-- `POST /v1/help-chat`: ask the help chat how to use cuentalibre; the answer streams as server-sent events. Only with `AI_MODEL`, and up to `AI_CHAT_DAILY_QUESTIONS` a day per organization.
-- `GET /v1/billing`: the organization's plan and subscription; `POST /v1/billing/checkout` and `POST /v1/billing/portal`: Stripe pages to subscribe and to manage it. Only on instances that bill.
-- `GET /v1/openapi.json`: the OpenAPI document.
+- `GET /v1/sign-in-methods`: which optional services this instance has on.
+- `/v1/auth/*`: Better Auth (sign-up, sign-in, email verification, password reset, organizations).
+- `/v1/me`, `/v1/organization`: the signed-in user, their settings and the active organization.
+- `GET /v1/workspace`, `GET /v1/sync`, `POST /v1/commands`: what the web app uses to load, follow and change the data.
+- `/v1/contacts`, `/v1/sales-documents`, `/v1/invoices`, `/v1/purchase-invoices`, `/v1/expenses`: the public API.
+- `/v1/files`, `/v1/emails`, `/v1/vies-checks`, `/v1/purchases/extract`, `/v1/help-chat`, `/v1/api-keys`, `/v1/billing`.
 
-## Sync
+## How it works
 
-The web app downloads the workspace at boot, applies its changes optimistically and sends them as commands, then follows the change feed. Every write goes through `applyCommands` in `src/sync/write.ts`: it takes a per-organization lock, validates each command and logs it in `change_log`, whose `seq` is the cursor. Deletes leave a tombstone (`deleted_at`) so the feed can report them. A collection is synced once its entity is in `syncedEntitySchema` (`packages/contracts`); so far that's clients, suppliers, sales documents, received invoices, expenses, closed quarters and filed returns, tags, payment methods, manual payments, catalog families, products, stock movements and the organization's settings.
+**Sync.** The web app downloads the workspace at boot, applies its changes optimistically, sends them as commands and then follows the change feed. Every write goes through `applyCommands` (`src/sync/write.ts`): it locks the organization, validates each command and logs it in `change_log`, whose `seq` is the feed's cursor. Deletes leave a tombstone (`deleted_at`).
 
-In a command's `changes`, `null` clears an optional field; a field that takes null itself (`dueOn`) is set to null.
+**Invoices.** Drafts, quotes and delivery notes are plain records. An invoice only exists through the `issue` command (`src/sync/sales.ts`), which gives it the next gapless number of its series, freezes the client's data and totals, and checks the client in VIES for intra-EU invoices (`src/vies.ts`). After that it is corrected with a rectifying invoice.
 
-## Sales
+**Closed quarters.** Closing a quarter stores its filed returns (`filed_return`) and locks the documents in it: only payments, tags, attachments and private notes can change (`409 quarter_closed`).
 
-Drafts, quotes and delivery notes are plain records. Invoices only come into being through the `issue` command (`src/sync/sales.ts`), which:
+**Settings.** One JSON document per section in `organization_setting`, validated with `organizationSettingsSchema` (`packages/contracts`). The user's own settings, which follow them across organizations, are in `user_setting`.
 
-- gives the invoice the next number of its series and year (`R-` for rectifying invoices), under the organization's write lock so numbers stay gapless; a number is only kept as sent for imported invoices;
-- rejects a date earlier than the last invoice of the series, a date in a closed quarter, a missing client or lines, and a rectifying invoice that doesn't name an issued invoice of the normal series;
-- freezes the client's fiscal data and the totals, computed with `@cuentalibre/core` from the lines as stored;
-- refuses an intra-EU invoice (`409 vies_invalid`) whose client VIES says isn't registered, or (`400 invalid_document`) whose client has no VAT number of another member state, while `invoiceSettings.validateVies` is on (the default).
+**Files.** Uploaded files never change. Records name them by ID in their `attachments`. Limits: `FILE_MAX_BYTES` per file and `FILE_QUOTA_BYTES` per organization.
 
-### VIES
+**Email.** `POST /v1/emails` queues an email and the outbox worker sends it over SMTP, with retries. Only users with a verified email can send, up to `EMAIL_DAILY_RECIPIENTS` and `EMAIL_MONTHLY_RECIPIENTS`. Without `SMTP_URL`, the web app opens the user's mail client instead.
 
-`src/vies.ts` asks VIES's REST service, never the browser, naming the organization's NIF as the requester so VIES gives a consultation number, the proof the tax agency asks for. `POST /v1/vies-checks { taxId, country }` answers a check (`viesCheckSchema`: the number checked, when, `valid`, the name and address when the member state gives them, and the consultation number) and saves nothing: clients store it on the contact as `viesCheck`, with `vies` set to its `valid`. A contact keeps only a check of its current tax ID. A number outside the other member states is `400 not_eu_vat_number`; VIES or the member state's register not answering within 10 seconds (`MS_UNAVAILABLE`, timeouts) is `503 vies_unavailable`.
+**AI.** `POST /v1/purchases/extract` reads an uploaded PDF or photo and returns a draft without saving it. Any OpenAI-compatible API or Anthropic's works, set with `AI_*`. Each organization may read up to `AI_SCAN_MONTHLY_DOCUMENTS` a month and ask `AI_CHAT_DAILY_QUESTIONS` a day; the same file read twice is answered from `ai_reading` without calling the model again.
 
-Before the transaction of an `issue` command (from `/v1/commands` or the public API), `checkClientsInVies` asks VIES about each intra-EU invoice's client, with the tax ID and country the batch leaves it with (and while the batch leaves `validateVies` on), and `issueInvoice` refuses the invoice if VIES says the number isn't valid. It decides on these answers, never on a `viesCheck` the caller stored, since clients write that field. VIES is called outside the transaction so a slow member state doesn't hold the organization's lock. Each answer is also stored on a saved client that still has the number, as an update of its own committed before the batch: it stays even when the batch is refused. Answers are kept per invoice: if the client's VAT number at issue isn't the one VIES answered about for that invoice (another request changed it meanwhile), the invoice is refused with `409 vies_stale`, to be tried again; an invoice VIES gave no answer for goes on the client's last check. `POST /v1/sales-documents/{id}/issue` reads the draft again once VIES has answered, and starts over if it changed meanwhile. VIES answering `400` for a malformed number (`VOW-ERR-2600`) counts as not registered. When VIES doesn't answer, the client's last check of its current number stands however old, and without one the invoice is issued. VIES is asked one number at a time, each for up to 10 seconds, and no new number is asked 20 seconds after the first: those left unasked count as VIES not answering. Imported invoices (`number` given) aren't checked. Tests answer VIES in the harness (`viesRegister`), as they do Have I Been Pwned.
+**Billing.** Only when every `STRIPE_*` variable is set. `planOf` (`src/billing/plan.ts`) lets an organization write during its trial and while it pays; otherwise it is read-only (`402 subscription_required`), and after 12 months read-only it is deleted, with notices to its owners first.
 
-After that, an invoice is corrected with a rectifying invoice. While its quarter is open it may still be revised or deleted; its kind, number, series and the invoice it rectifies stay, and a new date must keep it in its year and in order within its series. In a closed quarter it only takes changes to its collections (`payments`, which `status` follows), tags, attachments and private notes.
-
-## Purchases and expenses
-
-Received invoices (with their lines and payments) and expenses are plain records, but their quarter locks them: a received invoice belongs to the quarter of `bookedOn`, an expense to that of `date`. While that quarter is closed, the API only takes changes to their payments, tags, attachments and private notes, and rejects any other change, moving them to another date, deleting them and creating new ones in it (`409 quarter_closed`). Suppliers must be the organization's, and a credit note must correct one of its received invoices.
-
-`POST /v1/purchases/extract { fileId }` reads an uploaded PDF or photo (JPEG, PNG, HEIC/HEIF, WebP, GIF, told by their bytes; anything else, or an image that can't be decoded, is `415 unsupported_file`) with an AI model and returns a draft: `kind` (`invoice` or `ticket`), the supplier, number, dates, concept, VAT breakdown, withholding and total, in cents. It saves nothing. A PDF of more than 10 pages, or with more than 50 000 characters of text, is `413 document_too_long`, rather than drafted from the part read, as the totals may be past it. A PDF with a text layer sends its text, which is cheaper and works with text-only local models; photos and PDFs without text (scans) send the file itself, which needs a model that reads images or PDFs. Photos are prepared first (`src/ai/image.ts`): HEIC ones, those over 1.5 MB and JPEGs stored sideways (EXIF orientation) become an upright JPEG of at most 2400 px a side, so phone photos fit the providers' limits and cost less; the stored file is untouched. Decoding is plain JavaScript and WebAssembly (`jpeg-js`, `pngjs`, libheif through `heic-decode`), one photo at a time, as a 12 MP one takes about a second and a few hundred MB; an image whose header declares more than 50 MP is refused before decoding (`415 unsupported_file`); libheif loads with the first HEIC. AVIF isn't read: this libheif has no AV1 decoder. The model answers in euros and percentages against a JSON Schema (`src/ai/answer.ts`): structured outputs on the OpenAI protocol, a forced tool call on Anthropic's. Code turns it into cents and fractions, and the answer must parse, or it is `502 ai_failed`, as are provider errors (logged without the document). The checks in core (`checkPurchaseDraft`) flag in `issues`, without correcting them, missing fields, tax IDs with a wrong check digit, VAT and withholding rates that don't exist and amounts that don't add up; `supplierId` is the saved supplier with the same tax ID. The provider is set with `AI_MODEL`, `AI_API_KEY` and `AI_BASE_URL` (see `.env.example`), the same model the help chat uses; the protocol comes from the base URL's host (`api.anthropic.com` or any other), or from the key without one (`sk-ant-` or any other), never from the model's name. Without `AI_MODEL` the endpoint answers `503 ai_unavailable`. Each call to the model is a row in `ai_reading` (`src/ai/readings.ts`), reserved under the organization's lock before the file is even prepared, so an organization over its limit makes the server decode nothing, and deleted if preparing the file, the call or its answer fails; it keeps the checked answer, keyed by the SHA-256 of the file's bytes, the model and a hash of the prompt, schema and document preparation version (`PROMPT_VERSION`), so the same file read again, even uploaded twice, reuses it without calling the model or counting. The checks and the supplier are worked out afresh every time. `AI_SCAN_MONTHLY_DOCUMENTS` caps the rows per organization and calendar month in Spain's time (`429 ai_quota_exceeded`); `GET /v1/purchases/extract/usage` reports them. Rows also hold the tokens and, with `AI_INPUT_PRICE` and `AI_OUTPUT_PRICE`, an estimated cost in millionths of a dollar, for running the instance.
-
-## Closing quarters and filed returns
-
-`closeQuarter` takes the quarter's returns as filed (`returns`: forms 303 and 130 with their boxes and result), and stores them in `filed_return`. They are never changed: closing the quarter again after reopening it stores a new version, and the latest one counts. Later returns start from them: form 303 offsets what a filed return left pending, and form 130 subtracts the installments as filed. The figures come from the client, because they are what the user filed with the AEAT, which may include boxes typed by hand.
-
-## Settings
-
-The organization's settings are one JSON document per section in `organization_setting`, replaced whole by `saveSettings` and validated with the section's schema (`organizationSettingsSchema` in `packages/contracts`). The workspace serves every section, with the defaults for those never saved. The signed-in user's own settings (`userSettingsSchema`: their profile and their language and formats) follow them across organizations, in `user_setting`, and come with `/v1/me`; saving the profile also renames the user. The organization's members come from `membership` (`/v1/organization/members`); inviting people, their access roles (administrator, standard, read-only), advisors and expiry dates aren't there yet, so the app only lists them. The email account isn't stored yet: it belongs with email. Neither are the profile picture and the notification preferences, which the app only shows in the demo.
-
-## Plain records
-
-Tags, payment methods, manual payments, catalog families, products and stock movements have no legal effects and no quarter. `src/sync/plain.ts` stores all of them the same way: each table has a column per field, the API checks the record's shape and that the records it names (a payment method, a family, a product) are the organization's and not deleted, and deletes leave a tombstone. Stock movements may name a deleted product, since deleting one records the units it takes out.
-
-## Files
-
-Uploaded files are stored by the adapter in `src/storage/` and described in the `file` table; records name them by ID in their `attachments`. Choose the adapter with `STORAGE_DRIVER`:
-
-- `disk` (default): files under `STORAGE_DIR` (`./data/files`). Back that directory up with the database.
-- `s3`: any S3-compatible bucket (MinIO, Hetzner, AWS…), set with `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`. Objects are addressed path-style.
-
-Files never change once uploaded. The web app uploads a file as soon as it is picked, under the attachment's ID, and sends the record that names it once the upload is done; the API rejects attachments that name files the organization never uploaded (`400 invalid_attachment`). Downloads are only for members of the organization; PDFs and common images open in the browser, anything else is downloaded. Uploads are limited to `FILE_MAX_BYTES` (10 MB), and an organization's files to `FILE_QUOTA_BYTES` in all (1 GB, 0 for no limit); past it the API answers `413 storage_quota_exceeded`, so an account or API key can't fill the storage. Files no record names any more are kept for now.
-
-## Email
-
-`POST /v1/emails` sends a sales document (`documentId` is required), only for users with a verified email (`403 email_unverified`, API keys included), and checks the attachments are the organization's files. Each organization reaches at most `EMAIL_DAILY_RECIPIENTS` recipients (to, cc and bcc, default 50) a day and `EMAIL_MONTHLY_RECIPIENTS` (default 500) in 30 days, 0 for no limit; past that it answers `429 email_quota_exceeded`, so a fake account can't send spam from the instance's domain. Each email records who sent it and with which API key. Then it queues the email; the worker sends it over SMTP (`SMTP_URL`, from `EMAIL_FROM`) with the business's name as the sender and replies to the request's `replyTo`, else the business's email or the user's; `bccMe` adds a blind copy to the sending user's own address, never another. It never sends from people's own addresses, which would fail SPF and DMARC. A failed send is retried with backoff; a final refusal from the server (5xx), or too many failures, marks it `failed`. Without `SMTP_URL` the endpoint answers `503 email_unavailable` and the web app falls back to the user's mail client.
-
-## News by email
-
-Every email the API sends itself is a service email (sign-in codes, password resets, trial and deletion notices): part of the contract, so it has no unsubscribe link. News and offers about cuentalibre are the only optional ones, and they go out from Brevo's marketing side, which adds the unsubscribe link and the one-click `List-Unsubscribe` headers (RFC 8058) to each campaign. The newsletter is on when every `BREVO_*` variable is set (see `.env.example`), and off otherwise: `/v1/sign-in-methods` says `newsletter: false` and the web app doesn't offer it.
-
-The user's consent is the `notificationPrefs` section of their settings (`promosByEmail`, off by default). Opting in needs a verified email (`409 email_not_verified`); saving it adds the user to the list `BREVO_NEWS_LIST_ID` as a contact whose `ext_id` is their id, and opting out blocks that contact from campaigns and leaves it on the list, as a campaign unsubscribe does. The blocked contact stays until the account is deleted, so an unsubscribe link in an old campaign still opens Brevo's unsubscribe page rather than its "contact removed" one. If Brevo doesn't take the change nothing is saved (`502 newsletter_unavailable`). A new email moves the contact, and deleting the account deletes it (a failure is reported, so someone deletes it by hand). Brevo's marketing webhook tells the API about unsubscribes through `POST /v1/newsletter/webhook`, with `BREVO_WEBHOOK_TOKEN` as its bearer token: `unsubscribe` and `contact_deleted` withdraw the consent of the user with that email (an unsubscribed contact is already blocked in Brevo). Create it with the `unsubscribed` and `contactDeleted` events, not batched, pointing at `<BETTER_AUTH_URL>/v1/newsletter/webhook`. Campaigns go from a sending subdomain of their own, so their reputation doesn't touch the account emails'.
-
-## Billing
-
-cuentalibre Cloud charges for its plan with Stripe; self-hosted instances never do. Billing is on when every `STRIPE_*` variable is set (see `.env.example`), and off otherwise: its routes don't exist and `/v1/sign-in-methods` says `billing: false`. `src/billing/stripe.ts` calls the few Stripe endpoints it needs over `fetch`, without the SDK, pinned to one API version.
-
-The subscription belongs to the organization, not to its users. `POST /v1/billing/checkout` makes the organization's Stripe customer the first time (`subscription` table) and returns a Checkout page for the period chosen, with the VAT rate on top; it asks for the billing address and, for businesses, their tax ID. It answers `409 already_subscribed` when the customer already has a subscription that charges in Stripe, not only in our table (the webhook may not have arrived yet), and expires the customer's other open Checkout sessions, so an older tab or a double click can't pay twice. `POST /v1/billing/portal` returns Stripe's customer portal, where they change the period or the card, see invoices and cancel. Only owners and administrators, signed in, can do either; both send people back to `/configuracion/plan`. `GET /v1/billing/invoices` lists the invoices Stripe issued for the plan's charges, and `GET /v1/billing/invoices/{id}/pdf` serves one's PDF inline, fetched from Stripe after checking it is among the organization's own; owners and administrators can use both even while the organization is read-only.
-
-Stripe tells the API what happened through `POST /v1/billing/webhook`, which checks the `Stripe-Signature` and handles each event once (`stripe_event`). For events about a subscription, it reads the subscription fresh from Stripe rather than trusting the event's copy, so late or reordered events can't leave an old state behind. A customer it doesn't know is ignored; a second live subscription for the same organization is reported, not stored. Point a webhook endpoint at `<BETTER_AUTH_URL>/v1/billing/webhook` with `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid` and `invoice.payment_failed`; in development, `stripe listen --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,invoice.paid,invoice.payment_failed --forward-to localhost:3000/v1/billing/webhook` (the CLI needs the events listed).
-
-`planOf` (`src/billing/plan.ts`) decides what an organization may do: write during its 30-day trial, while it pays and while Stripe retries a failed charge; read and export only otherwise. `requireWritable` enforces it on every route that changes the organization's data (commands, the CRUD routes, uploads and emails): an organization that can't write gets `402 subscription_required`, while reads, exports and the billing routes keep working. Without billing it lets everything through. Deleting an account cancels the subscriptions of the organizations it deletes, after the commit; a failure is reported so someone cancels it by hand.
-
-An organization read-only for 12 months is deleted (`src/billing/retention.ts`). Its read-only spell starts when its trial or its last paid period ends, whichever is later. Its owners get one account email 6 months, 1 month and 1 week before, with the date and links to subscribe and to export; `deletion_notice` records each one sent. An hourly job in the API process (`startRetention`, only where billing is on) sends the notices due and deletes the organizations whose time is up, with their files, cancelling any subscription Stripe still holds. It never deletes less than a week after the last notice: a run that comes late, or a mail server that fails, postpones the deletion rather than skipping the warning, and without an account mailer nothing is ever deleted. Subscribing again ends the spell.
-
-## Background jobs
-
-The `outbox` table holds work written in the same transaction as the change that needs it. The worker (`src/outbox/worker.ts`, started by `src/server.ts`) polls it, takes each due job with `FOR UPDATE SKIP LOCKED` and a five-minute lease, so several API processes can share it, and retries failures with exponential backoff up to 12 attempts. A job's `key` keeps at most one unfinished job per organization for the same purpose.
+**Background jobs.** The `outbox` table holds work written in the same transaction as the change that needs it; the worker (`src/outbox/worker.ts`) runs it and retries failures.
 
 ## Public API
 
-Scripts and agents authenticate with an API key (Better Auth's api-key plugin), sent as `Authorization: Bearer fsk_…` or `x-api-key`. A key acts as the user who created it, in the organization that was active then (kept in its metadata), and only while the user still belongs to it; `requireOrganization` checks the membership on every request, as for sessions. Keys are created in the app (Configuración › API y agentes) or with `POST /v1/api-keys`, only by a signed-in person; only a hash is stored, each key takes up to 600 requests a minute, and a user can have up to 10 active keys per organization (409 `too_many_api_keys` beyond that). The public routes write through the same commands as the web app (`src/routes/records.ts`), so they follow the same rules. The OpenAPI document declares the key as bearer auth.
-
-### Limits
-
-`src/rate-limit.ts` counts requests per minute in the process's memory: 600 per signed-in user, or per IP address signed out (API keys have their own 600), and 60 per user to the costly routes (`POST /v1/commands`, `/v1/files`, `/v1/emails`, `/v1/purchases/extract`, `/v1/help-chat`, `/v1/vies-checks`), API keys included. Past them it answers `429 rate_limited` with `Retry-After`. Better Auth limits its own routes per IP address in production (`AUTH_RATE_LIMITS` in `src/auth.ts`: sign-in, sign-up, password resets and email codes), with its counters in the `rate_limit` table so deploys don't reset them. The client's IP is the last address in `CLIENT_IP_HEADER` (default `x-forwarded-for`), which proxies append to, or the connection's own address without one; `identifyClient` hands it to Better Auth. Bodies are capped at 1 MB (`413 payload_too_large`), except uploads, and the server drops clients that take over 15 seconds to send their headers or two minutes to send the whole request.
-
-Not done yet: an MCP server over these routes, and tax returns (forms 303 and 130) computed on the server, which needs the conversion from documents to tax books moved from the web app into `core`.
+Scripts and agents use an API key, sent as `Authorization: Bearer fsk_…`. Keys are created in the app (Configuración › API y agentes); a key acts as the user who made it, in that organization, through the same commands as the web app. Each key may send 600 requests a minute, and the costly routes take 60 (`429 rate_limited`). How to use it: the [API reference](https://cuentalibre.es/docs/api).
 
 ## Tenancy
 
-Users belong to organizations through `membership` (role `owner`, `admin` or `member`). The session holds the active organization; an API key, the one it was made in. Tenant routes use `requireOrganization`, which checks the membership and sets `organizationId` on the context; every query on tenant data must filter by it.
+Users belong to organizations through `membership` (`owner`, `admin` or `member`). Tenant routes use `requireOrganization`, which sets `organizationId`; every query on tenant data must filter by it.
 
 ## Database changes
 
@@ -168,4 +97,4 @@ CI fails if the migrations are out of date with the schema.
 
 ## Tests
 
-Integration tests run against a real Postgres: the `cuentalibre_test` database on the compose server, or `TEST_DATABASE_URL`. The database is wiped and migrated at the start of each run.
+Integration tests run against a real Postgres: the `cuentalibre_test` database on the compose server, or `TEST_DATABASE_URL`. Each run wipes and migrates it.
