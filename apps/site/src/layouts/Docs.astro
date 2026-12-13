@@ -116,12 +116,13 @@ const editUrl = `${sourceUrl}/edit/main/apps/site/${entry.filePath}`;
           class="-ml-2 inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-transparent px-2 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <span data-copy-icon class="contents"><Icon name="copy" class="size-4" /></span>
-          <span data-copied-icon class="hidden text-primary"><Icon name="check" class="size-4" /></span>
+          <span data-copied-icon class="contents"><Icon name="check" class="size-4 text-primary" /></span>
           <span data-copy-label>Copia para IA</span>
         </button>
         <span aria-hidden="true" class="h-4 w-px bg-border"></span>
         <a
           href={docMarkdownHref(entry)}
+          {...externalLinkAttrs}
           class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground no-underline hover:bg-muted hover:text-foreground"
         >
           <Icon name="file-text" class="size-4" />Ver como Markdown
@@ -240,14 +241,15 @@ const editUrl = `${sourceUrl}/edit/main/apps/site/${entry.filePath}`;
         .then((markdown) => new Blob([markdown], { type: "text/plain" }));
       await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
       const label = copyButton.querySelector("[data-copy-label]")!;
-      const show = (copied: boolean) => {
-        label.textContent = copied ? "Copiado" : "Copia para IA";
-        copyButton.querySelector("[data-copy-icon]")!.classList.toggle("hidden", copied);
-        copyButton.querySelector("[data-copied-icon]")!.classList.toggle("hidden", !copied);
-        copyButton.querySelector("[data-copied-icon]")!.classList.toggle("contents", copied);
-      };
-      show(true);
-      setTimeout(() => show(false), 2000);
+      label.textContent = "Copiado";
+      copyButton.toggleAttribute("data-copied", true);
+      clearTimeout(Number(copyButton.dataset.timer));
+      copyButton.dataset.timer = String(
+        setTimeout(() => {
+          label.textContent = "Copia para IA";
+          copyButton.toggleAttribute("data-copied", false);
+        }, 2000),
+      );
     });
   </script>
 </Base>
