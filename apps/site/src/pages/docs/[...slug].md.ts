@@ -2,7 +2,7 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { docMarkdownResponse, docPages, docSlug, type DocEntry } from "../../docs";
 
 /**
- * Each documentation page as Markdown, at its own URL plus `.md`: what «Copiar página» copies
+ * Each documentation page as Markdown, at its own URL plus `.md`: what «Copia para IA» copies
  * and what agents read. Two pages are served elsewhere: the docs index at /docs.md, and the
  * API index at /docs/api.md, which holds the whole API reference.
  */

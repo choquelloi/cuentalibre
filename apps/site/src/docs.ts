@@ -15,7 +15,7 @@ export async function docPages() {
 }
 
 /**
- * Where the page is served as Markdown, for the «Copiar página» button and for agents. The API
+ * Where the page is served as Markdown, for the «Copia para IA» button and for agents. The API
  * index points at /docs/api.md instead: that file is the whole API reference, the index included.
  */
 export const docMarkdownHref = (entry: DocEntry) => `${docHref(entry)}.md`;
