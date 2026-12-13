@@ -86,7 +86,7 @@
   }
 }
 
-/* «Copia para IA»: the copy icon gives way to a check that pops in, and the label slides in */
+/* «Copia para IA»: once copied the button lights up, the check pops in and the label slides in */
 [data-copy-page] [data-copied-icon],
 [data-copy-page][data-copied] [data-copy-icon] {
   display: none;
@@ -95,30 +95,39 @@
   display: contents;
 }
 [data-copy-page][data-copied] {
-  color: var(--color-foreground);
-  & [data-copied-icon] svg {
-    animation: copied-pop 450ms var(--ease-out);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-soft-foreground);
+  animation: copied-flash 600ms var(--ease-out);
+  & svg {
+    animation: copied-pop 600ms var(--ease-out);
   }
   & [data-copy-label] {
-    animation: copied-label 300ms var(--ease-out);
+    animation: copied-label 350ms var(--ease-out);
+  }
+}
+
+@keyframes copied-flash {
+  0% {
+    transform: scale(0.94);
+  }
+  40% {
+    transform: scale(1.04);
   }
 }
 
 @keyframes copied-pop {
   0% {
-    transform: scale(0.3) rotate(-30deg);
-    opacity: 0;
+    transform: scale(0) rotate(-45deg);
   }
-  60% {
-    transform: scale(1.25) rotate(0);
-    opacity: 1;
+  50% {
+    transform: scale(1.5) rotate(10deg);
   }
 }
 
 @keyframes copied-label {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
 }
 
