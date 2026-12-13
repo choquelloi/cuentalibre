@@ -116,7 +116,7 @@ const editUrl = `${sourceUrl}/edit/main/apps/site/${entry.filePath}`;
           class="-ml-2 inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-transparent px-2 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <span data-copy-icon class="contents"><Icon name="copy" class="size-4" /></span>
-          <span data-copied-icon class="contents"><Icon name="check" class="size-4" /></span>
+          <span data-copied-icon class="contents"><Icon name="check" class="size-4 text-primary" /></span>
           <span data-copy-label>Copia para IA</span>
         </button>
         <span aria-hidden="true" class="h-4 w-px bg-border"></span>
@@ -242,9 +242,6 @@ const editUrl = `${sourceUrl}/edit/main/apps/site/${entry.filePath}`;
       await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
       const label = copyButton.querySelector("[data-copy-label]")!;
       label.textContent = "Copiado";
-      // Off and on again, so a second click before the reset replays the animation
-      copyButton.toggleAttribute("data-copied", false);
-      void copyButton.offsetWidth;
       copyButton.toggleAttribute("data-copied", true);
       clearTimeout(Number(copyButton.dataset.timer));
       copyButton.dataset.timer = String(
