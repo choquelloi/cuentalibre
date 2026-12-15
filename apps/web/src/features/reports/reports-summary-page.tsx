@@ -101,7 +101,8 @@ function MonthlyChart({ year, months, inPeriod }: { year: number; months: MonthR
   // Steps of 2.000 €
   const max = cents(Math.max(200_000, Math.ceil(peak / 200_000) * 200_000));
   const current = months[selected]!;
-  const height = (v: number) => ({ height: `${(Math.max(0, v) / max) * 100}%` });
+  // A small amount still rises clearly above the axis instead of blending into it
+  const height = (v: number) => ({ height: v > 0 ? `max(4px, ${(v / max) * 100}%)` : "0" });
 
   return (
     <Card aria-labelledby="monthly-title" className="gap-4 p-0">
