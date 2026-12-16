@@ -1,18 +1,18 @@
 {
   "userMenu": {
-    "account": "Tu cuenta",
-    "accountOf": "Cuenta de {{name}}",
-    "completeBusiness": "Completa los datos de tu negocio",
+    "account": "A túa conta",
+    "accountOf": "Conta de {{name}}",
+    "completeBusiness": "Completa os datos do teu negocio",
     "settings": "Configuración",
     "theme": "Tema",
     "themes": {
       "light": "Claro",
-      "dark": "Oscuro",
+      "dark": "Escuro",
       "system": "Auto"
     },
     "language": "Idioma",
-    "signOut": "Cerrar sesión",
-    "exitDemo": "Salir de la demo"
+    "signOut": "Pechar sesión",
+    "exitDemo": "Saír da demo"
   },
   "navigation": {
     "labels": {
@@ -20,94 +20,94 @@
       "sales": "Ventas",
       "issuedInvoices": "Facturas emitidas",
       "drafts": "Borradores",
-      "deliveryNotes": "Albaranes",
-      "quotes": "Presupuestos",
+      "deliveryNotes": "Albarás",
+      "quotes": "Orzamentos",
       "purchases": "Compras",
       "receivedInvoices": "Facturas recibidas",
-      "assets": "Bienes de inversión",
+      "assets": "Bens de inversión",
       "expenses": "Gastos",
-      "taxes": "Impuestos",
-      "summary": "Resumen",
+      "taxes": "Impostos",
+      "summary": "Resumo",
       "taxCalendar": "Calendario fiscal",
-      "vat": "IVA (303, 390)",
+      "vat": "IVE (303, 390)",
       "incomeTax": "IRPF (130, 100)",
-      "withholding": "Retenciones (111, 190)",
-      "rent": "Alquileres (115, 180)",
-      "thirdParties": "Terceras personas (347)",
+      "withholding": "Retencións (111, 190)",
+      "rent": "Alugueres (115, 180)",
+      "thirdParties": "Terceiras persoas (347)",
       "intraCommunity": "Intracomunitarias (349)",
       "banks": "Bancos",
       "contacts": "Contactos",
       "clients": "Clientes",
-      "suppliers": "Proveedores",
+      "suppliers": "Provedores",
       "catalog": "Catálogo",
-      "products": "Productos",
+      "products": "Produtos",
       "adjustStock": "Regularizar stock",
       "reports": "Informes",
-      "profitAndLoss": "Pérdidas y ganancias",
-      "quarterClosing": "Cierre de trimestres",
+      "profitAndLoss": "Perdas e ganancias",
+      "quarterClosing": "Peche de trimestres",
       "settings": "Configuración",
       "shortcuts": "Accesos rápidos",
-      "more": "Más",
-      "taxSettings": "Configurar impuestos",
+      "more": "Máis",
+      "taxSettings": "Configurar impostos",
       "issuedInvoice": "Factura emitida",
       "receivedInvoice": "Factura recibida",
       "expense": "Gasto",
-      "asset": "Bien de inversión",
-      "deliveryNote": "Albarán",
-      "quote": "Presupuesto",
+      "asset": "Ben de inversión",
+      "deliveryNote": "Albará",
+      "quote": "Orzamento",
       "client": "Cliente",
-      "supplier": "Proveedor",
-      "product": "Producto"
+      "supplier": "Provedor",
+      "product": "Produto"
     },
     "primary": "Principal",
-    "goHome": "Ir a inicio",
+    "goHome": "Ir ao inicio",
     "create": "Crear",
     "expandMenu": "Expandir menú",
     "collapseMenu": "Contraer menú",
     "expandSidebar": "Expandir menú lateral",
     "collapseSidebar": "Contraer menú lateral",
-    "filingsSoon": "presentaciones próximas",
-    "moreSections": "Más secciones"
+    "filingsSoon": "presentacións próximas",
+    "moreSections": "Máis seccións"
   },
   "home": {
     "clients": {
-      "title": "Principales clientes",
-      "empty": "No hay ingresos en este periodo.",
-      "dependencyWarning": "El {{share}} de tus ingresos viene de {{name}}. Desde el {{threshold}} podrías ser autónomo económicamente dependiente (TRADE)."
+      "title": "Principais clientes",
+      "empty": "Non hai ingresos neste período.",
+      "dependencyWarning": "O {{share}} dos teus ingresos ven de {{name}}. Desde o {{threshold}} poderías ser autónomo economicamente dependente (TRADE)."
     },
     "suppliers": {
-      "title": "Principales proveedores",
-      "empty": "No hay gastos en este periodo."
+      "title": "Principais provedores",
+      "empty": "Non hai gastos neste período."
     },
-    "overviewHint": "Cómo va tu negocio en el periodo: lo facturado, lo gastado y lo que apartar para impuestos.",
+    "overviewHint": "Como vai o teu negocio no período: o facturado, o gastado e o que apartar para impostos.",
     "uploadExpense": "Subir gasto",
-    "newInvoice": "Nueva factura",
+    "newInvoice": "Nova factura",
     "metrics": {
-      "change": "respecto al {{period}}",
+      "change": "respecto ao {{period}}",
       "income": "Ingresos",
       "expenses": "Gastos",
       "profit": "Beneficio",
-      "taxReserve": "Reserva para impuestos",
-      "summary": "Resumen del periodo",
+      "taxReserve": "Reserva para impostos",
+      "summary": "Resumo do período",
       "versus": "vs. {{period}}",
-      "margin": "Margen del {{percent}}"
+      "margin": "Marxe do {{percent}}"
     },
     "invoices": {
       "status": {
         "paid": "Cobrada",
-        "pending": "Pendiente",
+        "pending": "Pendente",
         "overdue": "Vencida"
       },
       "columns": {
         "number": "Nº",
         "client": "Cliente",
-        "date": "Fecha",
+        "date": "Data",
         "total": "Total",
         "status": "Estado"
       },
       "mobileTitle": "Últimas facturas",
       "title": "Últimas facturas emitidas",
-      "seeAll": "Ver todas"
+      "seeAll": "Velas todas"
     },
     "collection": {
       "status": {
@@ -115,122 +115,122 @@
         "pending": "Pendiente",
         "overdue": "Vencido"
       },
-      "total_one": "{{count}} factura · <amount/> con IVA",
-      "total_other": "{{count}} facturas · <amount/> con IVA",
-      "title": "Cobro del periodo",
-      "empty": "No hay facturas emitidas en este periodo."
+      "total_one": "{{count}} factura · <amount/> con IVE",
+      "total_other": "{{count}} facturas · <amount/> con IVE",
+      "title": "Cobro do período",
+      "empty": "Non hai facturas emitidas neste período."
     },
     "notices": {
-      "unread": "Avisos, {{count}} sin leer",
+      "unread": "Avisos, {{count}} sin ler",
       "title": "Avisos",
-      "empty": "No tienes avisos pendientes.",
-      "readAll": "Marcar todos como leídos",
-      "viewStock": "Ver el stock en el catálogo",
-      "outHeading": "Producto agotado",
-      "lowHeading": "Poco stock",
-      "out": "Agotado",
+      "empty": "Non tes avisos pendentes.",
+      "readAll": "Marcar todos como lidos",
+      "viewStock": "Ver o stock no catálogo",
+      "outHeading": "Produto esgotado",
+      "lowHeading": "Pouco stock",
+      "out": "Esgotado",
       "remaining": "Quedan {{stock}} (mínimo {{minimum}})",
-      "readNamed": "Marcar como leído: {{name}}",
-      "read": "Marcar como leído",
-      "updateHeading": "Actualización disponible"
+      "readNamed": "Marcar como lido: {{name}}",
+      "read": "Marcar como lido",
+      "updateHeading": "Actualización dispoñible"
     },
     "counterparties": {
-      "other": "Otros",
-      "seeAll": "Ver todos",
-      "withoutVat": "sin IVA"
+      "other": "Outros",
+      "seeAll": "Velos todos",
+      "withoutVat": "sen IVE"
     },
     "takeHome": {
-      "estimatedTaxes": "Impuestos estimados",
+      "estimatedTaxes": "Impostos estimados",
       "estimatedNet": "Beneficio neto estimado",
-      "beforeTaxes": "Beneficio antes de impuestos",
-      "percentOfInvoiced": "{{percent}} de lo facturado",
-      "missingFee": "No incluye tu cuota de autónomos. <settings>Indícala en Configuración</settings>",
+      "beforeTaxes": "Beneficio antes de impostos",
+      "percentOfInvoiced": "{{percent}} do facturado",
+      "missingFee": "Non inclue a túa cuota de autónomos. <settings>Indícala en Configuración</settings>",
       "net": "Neto",
-      "vatDue": "IVA a pagar",
+      "vatDue": "IVE a pagar",
       "hint": {
-        "title": "Cómo se estiman los impuestos",
-        "unrecordedFee": "Cuota de autónomos sin registrar",
-        "annualIncome": "Rendimiento anual",
+        "title": "Como estimanse os impostos",
+        "unrecordedFee": "Cuota de autónomos sen rexistrar",
+        "annualIncome": "Rendemento anual",
         "rate": "Tipo",
-        "over": "Más de {{amount}}",
+        "over": "Máis de {{amount}}",
         "incomeTaxRate": "IRPF (~{{rate}})",
-        "progressive": "El IRPF es <strong>progresivo</strong>: cada tramo de tu rendimiento anual paga su tipo, así que el tipo medio sube cuanto más ganas. Los primeros {{allowance}} (mínimo personal) no tributan.",
-        "result": "Rendimiento neto de {{year}}, proyectado a todo el año: <net/>. IRPF del año: <tax/>, un <rate/> de tu beneficio, que se aplica al del periodo.",
-        "adjustedResult": "Rendimiento neto de {{year}}, tras los gastos de difícil justificación, proyectado a todo el año: <net/>. IRPF del año: <tax/>, un <rate/> de tu beneficio, que se aplica al del periodo.",
-        "approximation": "Es una aproximación: usa la escala estatal más una autonómica media (cada comunidad varía uno o dos puntos) y no tiene en cuenta deducciones, otros ingresos ni tu situación familiar. El modelo 130 adelanta un 20 %; la diferencia se paga o devuelve en la renta."
+        "progressive": "O IRPF é <strong>progresivo</strong>: cada tramo do teu rendemento anual paga o seu tipo, así que o tipo medio sube canto máis gañas. Os primeiros {{allowance}} (mínimo persoal) non tributan.",
+        "result": "Rendemento neto de {{year}}, proxectado a todo o ano: <net/>. IRPF do ano: <tax/>, un <rate/> do teu beneficio, que se aplica ao do período.",
+        "adjustedResult": "Rendemento neto de {{year}}, tralos gastos de difícil xustificación, proxectado a todo o ano: <net/>. IRPF do ano: <tax/>, un <rate/> do teu beneficio, que se aplica ao do período.",
+        "approximation": "É unha aproximación: usa a escala estatal máis unha autonómica media (cada comunidade varía un ou dos puntos) e non ten en conta deduccións, outros ingresos nin a túa situación familiar. O modelo 130 adelanta un 20 %; a diferencia pagase ou devuelvese na renda."
       },
-      "remaining": "Te queda",
+      "remaining": "Quedate",
       "invoiced": "Facturado"
     },
     "chart": {
-      "title": "Ingresos y gastos {{year}}",
+      "title": "Ingresos e gastos {{year}}",
       "view": "Vista",
       "cumulative": "Beneficio acumulado",
       "monthly": "Mensual",
-      "empty": "Sin datos todavía",
+      "empty": "Sen datos todavía",
       "throughMonth": "Hasta {{month}} {{year}}",
       "monthActivity": "{{month}}: ingresos {{income}}, gastos {{expenses}}",
-      "monthEmpty": "{{month}}: sin datos",
+      "monthEmpty": "{{month}}: sen datos",
       "monthCumulative": "{{month}}: beneficio acumulado {{profit}}",
-      "monthlyActivity": "Ingresos y gastos por mes",
+      "monthlyActivity": "Ingresos e gastos por mes",
       "label": "Gráfica",
       "periodCumulative": "Beneficio acumulado en {{period}}: {{profit}}",
       "periodProfit": "Beneficio, {{period}}",
-      "profitThrough": "Beneficio acumulado hasta {{month}}",
+      "profitThrough": "Beneficio acumulado ata {{month}}",
       "monthProfit": "Beneficio de {{month}}"
     },
     "calendar": {
-      "vat": "Modelo 303 · IVA {{quarter}}T",
+      "vat": "Modelo 303 · IVE {{quarter}}T",
       "carryForward": "A compensar",
       "pay": "A ingresar",
       "incomeTax": "Modelo 130 · IRPF {{quarter}}T",
       "advance": "Pago fraccionado",
-      "fee": "Cuota de autónomos",
-      "socialSecurity": "Seguridad Social · RETA",
-      "annualVat": "Modelo 390 · Resumen IVA",
+      "fee": "Cota de autónomos",
+      "socialSecurity": "Seguridade Social · RETA",
+      "annualVat": "Modelo 390 · Resumo IVE",
       "annual": "Anual {{year}}",
       "informative": "Informativo",
-      "mobileTitle": "Próximos vencimientos",
+      "mobileTitle": "Próximos vencementos",
       "title": "Calendario fiscal",
       "view": "Ver calendario",
-      "continueClosing": "Continuar cierre de trimestre",
-      "closing": "Cierre del {{quarter}}T",
+      "continueClosing": "Continuar peche de trimestre",
+      "closing": "Peche do {{quarter}}T",
       "reviewed": "{{reviewed}} de {{total}} revisados",
-      "noMovements": "Sin movimientos",
-      "daysLeft_zero": "Vence hoy",
+      "noMovements": "Sen movementos",
+      "daysLeft_zero": "Vence hoxe",
       "daysLeft_one": "Queda {{count}} día",
       "daysLeft_other": "Quedan {{count}} días"
     }
   },
   "period": {
-    "yearLabel": "Año {{year}}",
-    "year": "Año",
-    "ofYear": "Periodo de {{year}}",
-    "chooseYear": "Año: {{year}}",
-    "yearInSentence": "año {{year}}",
-    "choose": "Periodo: {{period}}",
+    "yearLabel": "Ano {{year}}",
+    "year": "Ano",
+    "ofYear": "Período de {{year}}",
+    "chooseYear": "Ano: {{year}}",
+    "yearInSentence": "ano {{year}}",
+    "choose": "Período: {{period}}",
     "quarter": "{{quarter}}T",
     "quarterLabel": "{{quarter}}T {{year}}",
     "quarterCode": "{{year}}-{{quarter}}T"
   },
   "demo": {
-    "banner": "Estás en la demo: los datos son de ejemplo y los cambios no se guardan.",
-    "createAccount": "Crear cuenta"
+    "banner": "Estás na demo: os datos son de exemplo e os cambios non se gardan.",
+    "createAccount": "Crear conta"
   },
   "common": {
     "routeError": {
-      "title": "Algo ha fallado",
-      "description": "No se ha podido mostrar esta pantalla. Vuelve a cargarla; si sigue fallando, prueba más tarde.",
-      "reload": "Volver a cargar",
-      "home": "Ir al inicio"
+      "title": "Algo fallou",
+      "description": "Non se puido mostrar esta pantalla. Volve a cargarla; se segue fallando, proba máis tarde.",
+      "reload": "Volver cargarla",
+      "home": "Ir ao inicio"
     },
     "assistant": "Asistente",
-    "moreInformation": "Más información",
-    "dismissNotice": "Cerrar el aviso",
+    "moreInformation": "Máis información",
+    "dismissNotice": "Pechar o aviso",
     "legal": {
       "label": "Información legal",
       "notice": "Aviso legal",
-      "privacy": "Privacidad",
+      "privacy": "Privacidade",
       "cookies": "Cookies",
       "terms": "Términos"
     }
@@ -238,23 +238,23 @@
   "tour": {
     "steps": {
       "welcome": {
-        "title": "¡Te damos la bienvenida!",
-        "body": "Lo básico en un minuto. Puedes saltarlo cuando quieras."
+        "title": "¡Damoste a benvida!",
+        "body": "O básico nun minuto. Podes saltalo cando queiras."
       },
       "home": {
         "title": "Inicio",
-        "body": "Tu negocio de un vistazo: lo que facturas y gastas, lo que te queda limpio y los próximos plazos de impuestos."
+        "body": "O teu negocio dun vistazo: o que facturas e gastas, o que te queda limpo e os próximos prazos de impostos."
       },
       "sales": {
         "title": "Ventas",
-        "body": "Crea facturas, presupuestos y albaranes. Un borrador lo cambias cuanto quieras; al emitir la factura recibe su número y ya cuenta para tus impuestos."
+        "body": "Crea facturas, orzamentos e albarás. Un borrador o cambias cando queiras; ao emitir a factura recibe o seu número e xa conta para os teus impostos."
       },
       "purchases": {
-        "title": "Compras y gastos",
-        "body": "Registra un gasto o una factura recibida con el botón Crear en cuanto te llegue: resta de tu beneficio y su IVA se deduce."
+        "title": "Compras e gastos",
+        "body": "Rexistra un gasto ou unha factura recibida co botón Crear en canto te chegue: resta do teu beneficio e o seu IVE deducese."
       },
       "taxes": {
-        "title": "Impuestos",
+        "title": "Impostos",
         "body": "El IVA y el IRPF del trimestre, calculados con lo que registras, y el calendario de cada modelo que te toca presentar."
       },
       "settings": {
