@@ -255,261 +255,261 @@
       },
       "taxes": {
         "title": "Impostos",
-        "body": "El IVA y el IRPF del trimestre, calculados con lo que registras, y el calendario de cada modelo que te toca presentar."
+        "body": "O IVE e o IRPF do trimestre, calculados co que rexistras, e o calendario de cada modelo que te toca presentar."
       },
       "settings": {
         "title": "Configuración",
-        "body": "Antes de facturar, completa tu NIF y tu dirección."
+        "body": "Antes de facturar, completa o teu NIF e a túa dirección."
       }
     },
-    "completeBusiness": "Completar los datos de la empresa",
+    "completeBusiness": "Completa os datos da empresa",
     "progress": "Paso {{step}} de {{total}}",
-    "close": "Cerrar el recorrido",
+    "close": "Pechar o recorrido",
     "skip": "Saltar",
     "previous": "Anterior",
     "finish": "Terminar",
-    "start": "Empezar",
-    "next": "Siguiente",
-    "replay": "Repetir la animación"
+    "start": "Comezar",
+    "next": "Seguinte",
+    "replay": "Repetir a animación"
   },
   "date": {
     "months": {
-      "january": "Enero",
-      "february": "Febrero",
+      "january": "Xaneiro",
+      "february": "Febreiro",
       "march": "Marzo",
       "april": "Abril",
-      "may": "Mayo",
-      "june": "Junio",
-      "july": "Julio",
+      "may": "Maio",
+      "june": "Xuño",
+      "july": "Xullo",
       "august": "Agosto",
-      "september": "Septiembre",
-      "october": "Octubre",
-      "november": "Noviembre",
-      "december": "Diciembre"
+      "september": "Setembro",
+      "october": "Outubro",
+      "november": "Novembro",
+      "december": "Decembro"
     },
     "monthsShort": {
-      "january": "Ene",
+      "january": "Xan",
       "february": "Feb",
       "march": "Mar",
       "april": "Abr",
-      "may": "May",
-      "june": "Jun",
-      "july": "Jul",
+      "may": "Mai",
+      "june": "Xuñ",
+      "july": "Xul",
       "august": "Ago",
-      "september": "Sep",
-      "october": "Oct",
+      "september": "Set",
+      "october": "Out",
       "november": "Nov",
-      "december": "Dic"
+      "december": "Dec"
     },
     "monthsInSentence": {
-      "january": "enero",
-      "february": "febrero",
+      "january": "xaneiro",
+      "february": "febreiro",
       "march": "marzo",
       "april": "abril",
-      "may": "mayo",
-      "june": "junio",
-      "july": "julio",
+      "may": "maio",
+      "june": "xuño",
+      "july": "xullo",
       "august": "agosto",
-      "september": "septiembre",
-      "october": "octubre",
-      "november": "noviembre",
-      "december": "diciembre"
+      "september": "setembro",
+      "october": "outubro",
+      "november": "novembro",
+      "december": "decembro"
     }
   },
   "billing": {
-    "alreadySubscribed": "La empresa ya tiene una suscripción. Recarga la página en unos instantes."
+    "alreadySubscribed": "A empresa xa ten unha suscripción. Recarga a páxina nun intre."
   },
   "profile": {
     "news": {
-      "title": "Novedades por email",
-      "promosByEmail": "Quiero recibir novedades y ofertas",
-      "help": "Lo nuevo de cuentalibre y sus ofertas. Te das de baja aquí o con el enlace que trae cada uno de esos emails. Nunca vendemos ni cedemos tu email.",
-      "verifyFirst": "Verifica tu email para poder recibirlas."
+      "title": "Novidades por correo electrónico",
+      "promosByEmail": "Quero recibir novidades e ofertas",
+      "help": "O novo de cuentalibre e as súas ofertas. Daste de baixa aquí ou co enlace que trae cada un deses correos electrónicos. Nunca vendemos nin cedemos o teu correo electrónico.",
+      "verifyFirst": "Verifica o teu correo electrónico para poder recibilas."
     }
   },
   "settings": {
     "title": "Configuración",
     "groups": {
-      "user": "Tu usuario",
+      "user": "Teu usuario",
       "business": "Empresa",
       "documents": "Documentos",
-      "records": "Fichas y archivos",
-      "other": "Otras opciones"
+      "records": "Fichas e arquivos",
+      "other": "Outras opcións"
     }
   },
   "help": {
-    "title": "Ayuda",
+    "title": "Axuda",
     "changelog": "Changelog",
     "version": "Versión {{version}}",
     "contact": "Escríbenos",
-    "copyEmail": "Copiar email",
+    "copyEmail": "Copiar correo electrónico",
     "copied": "Copiado",
     "guide": "Guía de uso",
     "website": "Sitio web",
-    "source": "Código fuente",
-    "about": "Contabilidad para autónomos: facturas, gastos, IVA e IRPF en una app de código abierto.",
-    "contactPrompt": "¿Tienes una duda o has encontrado un error? Escríbenos a",
-    "reportIssue": "Informar de un problema",
-    "discord": "Comunidad en Discord",
+    "source": "Código fonte",
+    "about": "Contabilidade para autónomos: facturas, gastos, IVE e IRPF nunha app de código aberto.",
+    "contactPrompt": "¿Tes unha dúbida ou atopaches un erro? Escríbenos a",
+    "reportIssue": "Informar dun problema",
+    "discord": "Comunidade en Discord",
     "update": {
       "check": "Buscar actualización",
-      "available": "Hay una versión nueva: {{version}}",
-      "how": "Cómo actualizar",
-      "upToDate": "Tienes la última versión",
-      "failed": "No se ha podido comprobar. Inténtalo más tarde."
+      "available": "Hai unha versión nova: {{version}}",
+      "how": "Como actualizar",
+      "upToDate": "Tes a última versión",
+      "failed": "Non se puido comprobar. Intentao máis tarde."
     }
   },
   "linesEditor": {
-    "conceptPlaceholder": "Servicio o producto",
-    "serviceFrom": "Servicio desde",
-    "serviceFromLine": "Servicio desde, concepto {{n}}",
-    "serviceTo": "Servicio hasta",
-    "serviceToLine": "Servicio hasta, concepto {{n}}"
+    "conceptPlaceholder": "Servizo ou produto",
+    "serviceFrom": "Servizo desde",
+    "serviceFromLine": "Servizo desde, concepto {{n}}",
+    "serviceTo": "Servizo ata",
+    "serviceToLine": "Servizo ata, concepto {{n}}"
   },
   "formErrors": {
-    "title": "No se ha podido guardar",
-    "lead": "Revisa estos campos",
-    "dismiss": "Cerrar el aviso",
+    "title": "Non se puido gardar",
+    "lead": "Revisa estes campos",
+    "dismiss": "Pechar o aviso",
     "fields": {
       "client": "cliente",
-      "supplier": "proveedor",
+      "supplier": "provedor",
       "number": "número",
-      "date": "fecha",
-      "issuedOn": "fecha de la factura",
-      "bookedOn": "fecha contable",
+      "date": "data",
+      "issuedOn": "data da factura",
+      "bookedOn": "data contable",
       "rectifies": "factura rectificada",
       "operationType": "tipo de operación",
       "lines": "conceptos",
       "paymentMethod": "método de pago",
       "collectionMethod": "método de cobro",
       "imputation": "imputación",
-      "vatImputation": "imputación a IVA",
+      "vatImputation": "imputación a IVE",
       "customsDocument": "número DUA/H7",
       "payments": "pagos",
       "asset": "amortización",
       "concept": "concepto",
       "amount": "importe",
-      "otherName": "nombre del proveedor",
-      "paidOn": "fecha de pago",
+      "otherName": "nome do provedor",
+      "paidOn": "data de pago",
       "taxId": "NIF",
-      "name": "nombre",
-      "email": "email",
-      "discount": "descuento",
+      "name": "nome",
+      "email": "correo electrónico",
+      "discount": "desconto",
       "sku": "código",
-      "price": "precio",
+      "price": "prezo",
       "surcharge": "recargo de equivalencia",
-      "cost": "coste",
-      "costSurcharge": "recargo del coste",
+      "cost": "custe",
+      "costSurcharge": "recargo do custe",
       "initialStock": "stock inicial",
       "minUnits": "aviso de stock"
     }
   },
   "readingUsage": {
-    "label": "Documentos leídos con IA este mes: {{used}} de {{limit}}",
-    "renews": "Se renuevan el 1 de {{month}}.",
-    "full": "Has usado todos los de este mes. Podrás leer más desde el 1 de {{month}}."
+    "label": "Documentos lidos con IA este mes: {{used}} de {{limit}}",
+    "renews": "Renovanse o 1 de {{month}}.",
+    "full": "Usaches tódolos deste mes. Podrás ler máis desde o 1 de {{month}}."
   },
   "bulkReading": {
     "button": "Importar con IA",
-    "buttonUnavailable": "Este servidor no tiene configurado un modelo de IA para leer documentos.",
-    "buttonNeedsAccount": "Disponible con una cuenta: lee los datos de los PDF o de las fotos por ti.",
+    "buttonUnavailable": "Este servidor non ten configurado un modelo de IA para ler documentos.",
+    "buttonNeedsAccount": "Dispoñible cunha conta: le os datos dos PDF ou das fotos por ti.",
     "title": {
       "invoice": "Importar facturas con IA",
       "expense": "Importar gastos con IA"
     },
     "back": {
-      "invoice": "Volver a facturas recibidas",
-      "expense": "Volver a gastos"
+      "invoice": "Voltar a facturas recibidas",
+      "expense": "Voltar a gastos"
     },
-    "backToBatch": "Volver a importar",
+    "backToBatch": "Voltar a importar",
     "help": {
-      "invoice": "La IA lee cada factura y comprueba que cuadre y que no esté ya registrada. No se guarda nada hasta que pulses Guardar.",
-      "expense": "La IA lee cada ticket y comprueba que no esté ya registrado. No se guarda nada hasta que pulses Guardar."
+      "invoice": "A IA le cada factura e comproba que cadre e que non esté xa rexistrada. Non se garda nada ata que pulses Gardar.",
+      "expense": "A IA le cada ticket e comproba que non esté xa registrado. Non se garda nada ata que pulses Gardar."
     },
     "drop": {
-      "invoice": "Arrastra aquí los PDF o las fotos de tus facturas",
-      "expense": "Arrastra aquí los PDF o las fotos de tus tickets"
+      "invoice": "Arrastra aquí os PDF ou as fotos das túas facturas",
+      "expense": "Arrastra aquí os PDF ou as fotos dos teus tickets"
     },
-    "dropLabel": "Archivos para importar",
+    "dropLabel": "Arquivos para importar",
     "listLabel": {
-      "invoice": "Facturas leídas",
-      "expense": "Gastos leídos"
+      "invoice": "Facturas lidas",
+      "expense": "Gastos lidos"
     },
-    "pick": "Elegir archivos",
-    "formats": "PDF o fotos. Puedes elegir varios a la vez.",
-    "addFiles": "Añadir archivos",
-    "demo": "En la demo no se leen documentos. Crea una cuenta para importar tus facturas y tickets con IA.",
-    "progress_one": "Leyendo: {{done}} de {{count}}",
-    "progress_other": "Leyendo: {{done}} de {{count}}",
+    "pick": "Elixir arquivos",
+    "formats": "PDF ou fotos. Podes elexir varios á vez.",
+    "addFiles": "Engadir arquivos",
+    "demo": "Na demo non se len documentos. Crea unha conta para importar as túas facturas e tickets con IA.",
+    "progress_one": "Lendo: {{done}} de {{count}}",
+    "progress_other": "Lendo: {{done}} de {{count}}",
     "toReview_one": "1 necesita revisión",
     "toReview_other": "{{count}} necesitan revisión",
-    "nothingToSave": "Nada nuevo que guardar",
+    "nothingToSave": "Nada novo que gardar",
     "save": {
-      "invoice_one": "Guardar 1 factura",
-      "invoice_other": "Guardar {{count}} facturas",
-      "expense_one": "Guardar 1 gasto",
-      "expense_other": "Guardar {{count}} gastos"
+      "invoice_one": "Gardar 1 factura",
+      "invoice_other": "Gardar {{count}} facturas",
+      "expense_one": "Gardar 1 gasto",
+      "expense_other": "Gardar {{count}} gastos"
     },
     "review": "Revisar",
-    "retry": "Volver a intentarlo",
+    "retry": "Volver a intentalo",
     "remove": "Quitar {{name}}",
     "status": {
       "waiting": "En cola",
-      "reading": "Leyendo…",
+      "reading": "Lendo…",
       "ready": {
-        "invoice": "Lista para guardar",
-        "expense": "Listo para guardar"
+        "invoice": "Lista para gardar",
+        "expense": "Listo para gardar"
       },
-      "readyNewSupplier": "Lista para guardar; se creará el proveedor",
+      "readyNewSupplier": "Lista para gardar; crearase o provedor",
       "saved": {
-        "invoice": "Guardada",
-        "expense": "Guardado"
+        "invoice": "Gardada",
+        "expense": "Gardado"
       },
-      "demo": "Necesitas una cuenta para leerlo"
+      "demo": "Necesitas unha conta para lelo"
     },
     "problems": {
-      "currency": "Está en {{currency}}: pasa los importes a euros.",
-      "locked": "Es del {{quarter}}, que está cerrado.",
+      "currency": "Está en {{currency}}: pasa os importes a euros.",
+      "locked": "Es do {{quarter}}, que está pechado.",
       "otherKind": {
-        "invoice": "Parece un ticket: regístralo como gasto.",
-        "expense": "Es una factura completa: regístrala como factura recibida."
+        "invoice": "Parece un ticket: rexístrao como gasto.",
+        "expense": "É unha factura completa: rexístraa como factura recibida."
       },
-      "foreign": "El proveedor no es de España: comprueba el tipo de operación.",
-      "operation": "Este proveedor no suele facturar como operación interior: revisa el tipo de operación.",
-      "concept": "No se ha podido leer el concepto.",
-      "number": "No se ha podido leer el número.",
-      "total": "El total del documento no cuadra con su desglose.",
-      "date": "No se ha podido leer la fecha.",
+      "foreign": "O provedor non é de España: comproba o tipo de operación.",
+      "operation": "Este provedor non soe facturar como operación interior: revisa o tipo de operación.",
+      "concept": "Non se puido ler o concepto.",
+      "number": "Non se puido ler o número.",
+      "total": "O total do documento non cadra co seu desglose.",
+      "date": "Non se puido ler a data.",
       "duplicate": {
-        "invoice": "Ya está registrada.",
-        "expense": "Ya está registrado."
+        "invoice": "Xa está rexistrada.",
+        "expense": "Xa está rexistrado."
       }
     }
   },
   "vies": {
-    "registered": "Inscrito en el VIES",
-    "notRegistered": "No consta en el VIES",
-    "registeredHelp": "Si {{who}} es empresa o autónomo con NIF-IVA válido en el censo europeo. Sus facturas se proponen como operaciones intracomunitarias, sin IVA. Se comprueba en el VIES al escribir el NIF-IVA.",
+    "registered": "Inscrito no VIES",
+    "notRegistered": "Non consta no VIES",
+    "registeredHelp": "Si {{who}} é empresa ou autónomo con NIF-IVA válido no censo europeo. As súass facturas propóñense como operacións intracomunitarias, sen IVE. Comprobase no VIES ao escribir o NIF-IVA.",
     "who": {
-      "client": "el cliente",
-      "supplier": "el proveedor"
+      "client": "o cliente",
+      "supplier": "o provedor"
     },
-    "check": "Comprobar en el VIES",
-    "checking": "Comprobando en el VIES…",
-    "valid": "Válido el {{date}}",
-    "invalid": "No válido el {{date}}",
-    "unavailable": "El VIES no responde",
-    "noServer": "Necesita conexión con el servidor",
+    "check": "Comprobar no VIES",
+    "checking": "Comprobando no VIES…",
+    "valid": "Válido o {{date}}",
+    "invalid": "Non válido o {{date}}",
+    "unavailable": "O VIES non responde",
+    "noServer": "Necesita conexión co servidor",
     "consultation": "Nº de consulta",
     "issue": {
-      "openDraft": "El VIES no reconoce el NIF-IVA de {{name}}, así que la factura no puede ser intracomunitaria. ¿Abrir el borrador para cambiar el tipo de operación a nacional?",
-      "rejected": "El VIES no reconoce el NIF-IVA del cliente: cambia el tipo de operación a nacional o corrige el NIF del cliente.",
-      "fieldError": "El VIES no reconoce el NIF-IVA de {{name}}: cambia el tipo de operación a nacional o corrige el NIF del cliente."
+      "openDraft": "O VIES non recoñece o NIF-IVE de {{name}}, así que a factura non pode ser intracomunitaria. Abrir o borrador para cambiar o tipo de operación a nacional?",
+      "rejected": "O VIES non recoñece o NIF-IVE do cliente: cambia o tipo de operación a nacional ou corrixe o NIF do cliente.",
+      "fieldError": "O VIES non recoñece o NIF-IVE de {{name}}: cambia o tipo de operación a nacional ou corrixe o NIF do cliente."
     },
     "setting": {
       "section": "Facturas intracomunitarias",
-      "label": "Comprobar el NIF-IVA del cliente en el VIES al emitir",
-      "help": "Si el cliente no se ha comprobado en el trimestre de la factura, se consulta antes de emitirla, y no se emite como intracomunitaria si el VIES dice que su NIF-IVA no es válido. Si el VIES no responde, cuenta la última comprobación."
+      "label": "Comprobar o NIF-IVE do cliente no VIES ao emitir",
+      "help": "Se o cliente non se comprobou no trimestre da factura, consultase antes de emitila, e non se emite como intracomunitaria se o VIES dice que o seu NIF-IVE non é válido. Se o VIES non responde, conta a última comprobación."
     }
   }
 }
