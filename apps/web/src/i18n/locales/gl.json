@@ -17,7 +17,7 @@
   "navigation": {
     "labels": {
       "home": "Inicio",
-      "sales": "Ventas",
+      "sales": "Vendas",
       "issuedInvoices": "Facturas emitidas",
       "drafts": "Borradores",
       "deliveryNotes": "Albarás",
@@ -112,7 +112,7 @@
     "collection": {
       "status": {
         "paid": "Cobrado",
-        "pending": "Pendiente",
+        "pending": "Pendente",
         "overdue": "Vencido"
       },
       "total_one": "{{count}} factura · <amount/> con IVE",
@@ -121,7 +121,7 @@
       "empty": "Non hai facturas emitidas neste período."
     },
     "notices": {
-      "unread": "Avisos, {{count}} sin ler",
+      "unread": "Avisos, {{count}} sen ler",
       "title": "Avisos",
       "empty": "Non tes avisos pendentes.",
       "readAll": "Marcar todos como lidos",
@@ -144,12 +144,12 @@
       "estimatedNet": "Beneficio neto estimado",
       "beforeTaxes": "Beneficio antes de impostos",
       "percentOfInvoiced": "{{percent}} do facturado",
-      "missingFee": "Non inclue a túa cuota de autónomos. <settings>Indícala en Configuración</settings>",
+      "missingFee": "Non inclúe a túa cota de autónomos. <settings>Indícaa en Configuración</settings>",
       "net": "Neto",
       "vatDue": "IVE a pagar",
       "hint": {
-        "title": "Como estimanse os impostos",
-        "unrecordedFee": "Cuota de autónomos sen rexistrar",
+        "title": "Como se estiman os impostos",
+        "unrecordedFee": "Cota de autónomos sen rexistrar",
         "annualIncome": "Rendemento anual",
         "rate": "Tipo",
         "over": "Máis de {{amount}}",
@@ -157,9 +157,9 @@
         "progressive": "O IRPF é <strong>progresivo</strong>: cada tramo do teu rendemento anual paga o seu tipo, así que o tipo medio sube canto máis gañas. Os primeiros {{allowance}} (mínimo persoal) non tributan.",
         "result": "Rendemento neto de {{year}}, proxectado a todo o ano: <net/>. IRPF do ano: <tax/>, un <rate/> do teu beneficio, que se aplica ao do período.",
         "adjustedResult": "Rendemento neto de {{year}}, tralos gastos de difícil xustificación, proxectado a todo o ano: <net/>. IRPF do ano: <tax/>, un <rate/> do teu beneficio, que se aplica ao do período.",
-        "approximation": "É unha aproximación: usa a escala estatal máis unha autonómica media (cada comunidade varía un ou dos puntos) e non ten en conta deduccións, outros ingresos nin a túa situación familiar. O modelo 130 adelanta un 20 %; a diferencia pagase ou devuelvese na renda."
+        "approximation": "É unha aproximación: usa a escala estatal máis unha autonómica media (cada comunidade varía un ou dos puntos) e non ten en conta deducións, outros ingresos nin a túa situación familiar. O modelo 130 adianta un 20 %; a diferenza págase ou devólvese na renda."
       },
-      "remaining": "Quedate",
+      "remaining": "Quédache",
       "invoiced": "Facturado"
     },
     "chart": {
@@ -167,8 +167,8 @@
       "view": "Vista",
       "cumulative": "Beneficio acumulado",
       "monthly": "Mensual",
-      "empty": "Sen datos todavía",
-      "throughMonth": "Hasta {{month}} {{year}}",
+      "empty": "Aínda sen datos",
+      "throughMonth": "Ata {{month}} {{year}}",
       "monthActivity": "{{month}}: ingresos {{income}}, gastos {{expenses}}",
       "monthEmpty": "{{month}}: sen datos",
       "monthCumulative": "{{month}}: beneficio acumulado {{profit}}",
@@ -220,8 +220,8 @@
   "common": {
     "routeError": {
       "title": "Algo fallou",
-      "description": "Non se puido mostrar esta pantalla. Volve a cargarla; se segue fallando, proba máis tarde.",
-      "reload": "Volver cargarla",
+      "description": "Non se puido mostrar esta pantalla. Volve cargala; se segue fallando, proba máis tarde.",
+      "reload": "Volver cargala",
       "home": "Ir ao inicio"
     },
     "assistant": "Asistente",
@@ -232,7 +232,7 @@
       "notice": "Aviso legal",
       "privacy": "Privacidade",
       "cookies": "Cookies",
-      "terms": "Términos"
+      "terms": "Termos"
     }
   },
   "tour": {
@@ -246,12 +246,12 @@
         "body": "O teu negocio dun vistazo: o que facturas e gastas, o que te queda limpo e os próximos prazos de impostos."
       },
       "sales": {
-        "title": "Ventas",
-        "body": "Crea facturas, orzamentos e albarás. Un borrador o cambias cando queiras; ao emitir a factura recibe o seu número e xa conta para os teus impostos."
+        "title": "Vendas",
+        "body": "Crea facturas, orzamentos e albarás. Un borrador cámbialo cando queiras; ao emitir a factura recibe o seu número e xa conta para os teus impostos."
       },
       "purchases": {
         "title": "Compras e gastos",
-        "body": "Rexistra un gasto ou unha factura recibida co botón Crear en canto te chegue: resta do teu beneficio e o seu IVE deducese."
+        "body": "Rexistra un gasto ou unha factura recibida co botón Crear en canto te chegue: resta do teu beneficio e o seu IVE dedúcese."
       },
       "taxes": {
         "title": "Impostos",
@@ -317,7 +317,7 @@
     }
   },
   "billing": {
-    "alreadySubscribed": "A empresa xa ten unha suscripción. Recarga a páxina nun intre."
+    "alreadySubscribed": "A empresa xa ten unha subscrición. Recarga a páxina nun intre."
   },
   "profile": {
     "news": {
@@ -330,7 +330,7 @@
   "settings": {
     "title": "Configuración",
     "groups": {
-      "user": "Teu usuario",
+      "user": "O teu usuario",
       "business": "Empresa",
       "documents": "Documentos",
       "records": "Fichas e arquivos",
@@ -356,7 +356,7 @@
       "available": "Hai unha versión nova: {{version}}",
       "how": "Como actualizar",
       "upToDate": "Tes a última versión",
-      "failed": "Non se puido comprobar. Intentao máis tarde."
+      "failed": "Non se puido comprobar. Inténtao máis tarde."
     }
   },
   "linesEditor": {
@@ -406,8 +406,8 @@
   },
   "readingUsage": {
     "label": "Documentos lidos con IA este mes: {{used}} de {{limit}}",
-    "renews": "Renovanse o 1 de {{month}}.",
-    "full": "Usaches tódolos deste mes. Podrás ler máis desde o 1 de {{month}}."
+    "renews": "Renóvanse o 1 de {{month}}.",
+    "full": "Usaches todos os deste mes. Poderás ler máis desde o 1 de {{month}}."
   },
   "bulkReading": {
     "button": "Importar con IA",
@@ -423,8 +423,8 @@
     },
     "backToBatch": "Voltar a importar",
     "help": {
-      "invoice": "A IA le cada factura e comproba que cadre e que non esté xa rexistrada. Non se garda nada ata que pulses Gardar.",
-      "expense": "A IA le cada ticket e comproba que non esté xa registrado. Non se garda nada ata que pulses Gardar."
+      "invoice": "A IA le cada factura e comproba que cadre e que non estea xa rexistrada. Non se garda nada ata que pulses Gardar.",
+      "expense": "A IA le cada ticket e comproba que non estea xa rexistrado. Non se garda nada ata que pulses Gardar."
     },
     "drop": {
       "invoice": "Arrastra aquí os PDF ou as fotos das túas facturas",
@@ -436,7 +436,7 @@
       "expense": "Gastos lidos"
     },
     "pick": "Elixir arquivos",
-    "formats": "PDF ou fotos. Podes elexir varios á vez.",
+    "formats": "PDF ou fotos. Podes elixir varios á vez.",
     "addFiles": "Engadir arquivos",
     "demo": "Na demo non se len documentos. Crea unha conta para importar as túas facturas e tickets con IA.",
     "progress_one": "Lendo: {{done}} de {{count}}",
@@ -469,7 +469,7 @@
     },
     "problems": {
       "currency": "Está en {{currency}}: pasa os importes a euros.",
-      "locked": "Es do {{quarter}}, que está pechado.",
+      "locked": "É do {{quarter}}, que está pechado.",
       "otherKind": {
         "invoice": "Parece un ticket: rexístrao como gasto.",
         "expense": "É unha factura completa: rexístraa como factura recibida."
@@ -489,7 +489,7 @@
   "vies": {
     "registered": "Inscrito no VIES",
     "notRegistered": "Non consta no VIES",
-    "registeredHelp": "Si {{who}} é empresa ou autónomo con NIF-IVA válido no censo europeo. As súass facturas propóñense como operacións intracomunitarias, sen IVE. Comprobase no VIES ao escribir o NIF-IVA.",
+    "registeredHelp": "Se {{who}} é empresa ou autónomo con NIF-IVA válido no censo europeo. As súas facturas propóñense como operacións intracomunitarias, sen IVE. Compróbase no VIES ao escribir o NIF-IVA.",
     "who": {
       "client": "o cliente",
       "supplier": "o provedor"
@@ -502,14 +502,14 @@
     "noServer": "Necesita conexión co servidor",
     "consultation": "Nº de consulta",
     "issue": {
-      "openDraft": "O VIES non recoñece o NIF-IVE de {{name}}, así que a factura non pode ser intracomunitaria. Abrir o borrador para cambiar o tipo de operación a nacional?",
-      "rejected": "O VIES non recoñece o NIF-IVE do cliente: cambia o tipo de operación a nacional ou corrixe o NIF do cliente.",
-      "fieldError": "O VIES non recoñece o NIF-IVE de {{name}}: cambia o tipo de operación a nacional ou corrixe o NIF do cliente."
+      "openDraft": "O VIES non recoñece o NIF-IVA de {{name}}, así que a factura non pode ser intracomunitaria. Abrir o borrador para cambiar o tipo de operación a nacional?",
+      "rejected": "O VIES non recoñece o NIF-IVA do cliente: cambia o tipo de operación a nacional ou corrixe o NIF do cliente.",
+      "fieldError": "O VIES non recoñece o NIF-IVA de {{name}}: cambia o tipo de operación a nacional ou corrixe o NIF do cliente."
     },
     "setting": {
       "section": "Facturas intracomunitarias",
-      "label": "Comprobar o NIF-IVE do cliente no VIES ao emitir",
-      "help": "Se o cliente non se comprobou no trimestre da factura, consultase antes de emitila, e non se emite como intracomunitaria se o VIES dice que o seu NIF-IVE non é válido. Se o VIES non responde, conta a última comprobación."
+      "label": "Comprobar o NIF-IVA do cliente no VIES ao emitir",
+      "help": "Se o cliente non se comprobou no trimestre da factura, consúltase antes de emitila, e non se emite como intracomunitaria se o VIES di que o seu NIF-IVA non é válido. Se o VIES non responde, conta a última comprobación."
     }
   }
 }
